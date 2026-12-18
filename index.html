@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Search Iteratif vs Rekursif – Ego-Facebook</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Binary Search Iteratif vs Rekursif pada Graf Sosial Ego-Facebook</h1>
+  <p class="meta">Analisis Kompleksitas Algoritma, Tugas Besar 2026/2027, Topik 160 (Binary Search, O(log n), Media Sosial)</p>
+  <p class="meta">Kelompok: Adhara Faliya Utanti (109082500033) dan Shasa Olivia Rose (109082500207)</p>
+</header>
+
+<main>
+<section>
+  <h2>Studi kasus</h2>
+  <p>Platform media sosial menyimpan jutaan akun. Mencari satu akun berdasarkan ID atau jumlah follower secara linear memerlukan O(n) perbandingan. Jika akun sudah terurut, Binary Search menemukannya dalam O(log n). Aplikasi ini membandingkan versi iteratif (ruang O(1)) dan rekursif (ruang O(log n)) pada data akun dengan skema Stanford SNAP ego-Facebook (4.039 simpul, 88.234 sisi pertemanan).</p>
+</section>
+
+<section>
+  <h2>1. Dataset</h2>
+  <div class="grid">
+    <label>Sumber
+      <select id="source"><option value="builtin">Built-in (seeded, deterministik)</option><option value="file">Upload file (.txt / .csv / .json)</option></select></label>
+    <label>Jumlah akun built-in <input id="nBuiltin" type="number" min="10" max="500000" value="100000"></label>
+    <label>Seed <input id="seed" type="number" value="42"></label>
+    <label>Urutkan berdasarkan
+      <select id="sortBy"><option value="id">ID pengguna</option><option value="fol">Jumlah follower (tie-break ID)</option></select></label>
+    <label>File SNAP <input id="file" type="file" accept=".txt,.csv,.json"></label>
+    <button id="btnLoad" type="button">Muat dataset</button>
+  </div>
+  <p id="dsInfo" class="note" role="status"></p>
+  <p class="note">File .txt/.csv dibaca sebagai daftar sisi (dua angka per baris, misalnya facebook_combined.txt) dan follower dihitung sebagai derajat simpul. File .json berupa array sisi [[u,v],...], array objek {id, followers}, atau array angka.</p>
+</section>
+
+<section>
+  <h2>2. Pengaturan pengujian</h2>
+  <div class="grid">
+    <fieldset><legend>Algoritma</legend>
+      <label class="inl"><input type="radio" name="alg" value="iter"> Iteratif</label>
+      <label class="inl"><input type="radio" name="alg" value="rec"> Rekursif</label>
+      <label class="inl"><input type="radio" name="alg" value="both" checked> Bandingkan keduanya</label></fieldset>
+    <fieldset><legend>Skenario</legend>
+      <label class="inl"><input class="sc" type="checkbox" value="best" checked> Best</label>
+      <label class="inl"><input class="sc" type="checkbox" value="average" checked> Average</label>
+      <label class="inl"><input class="sc" type="checkbox" value="worst" checked> Worst</label></fieldset>
+    <label class="wide">Ukuran input n (pisahkan dengan koma)
+      <input id="sizes" value="1,10,100,1000,5000,10000,50000,100000"></label>
+    <label>Pencarian per batch <input id="reps" type="number" min="100" value="20000"></label>
+    <label>Jumlah batch (trial) <input id="trials" type="number" min="3" value="7"></label>
+    <button id="btnRun" type="button">Jalankan pengujian</button>
+  </div>
+  <p id="status" class="note" role="status"></p>
+  <p id="timerNote" class="note"></p>
+</section>
+
+<section>
+  <h2>3. Uji satu pencarian</h2>
+  <div class="grid">
+    <label>Kunci yang dicari <input id="dKey" type="number"></label>
+    <button id="btnRand" type="button">Kunci acak (ada)</button>
+    <button id="btnMiss" type="button">Kunci tidak ada</button>
+    <button id="btnDemo" type="button">Cari</button>
+  </div>
+  <div id="demoOut" class="note"></div>
+</section>
+
+<section>
+  <h2>4. Tabel running time</h2>
+  <div class="scroll">
+    <table id="tbl">
+      <thead><tr><th>n</th><th>Skenario</th><th>Iteratif (ns/pencarian)</th><th>Rekursif (ns/pencarian)</th><th>Rasio rekursif / iteratif</th><th>Langkah rata-rata</th><th>⌊log₂ n⌋+1</th><th>Kedalaman rekursi maks</th></tr></thead>
+      <tbody><tr><td colspan="8">Belum ada hasil. Jalankan pengujian.</td></tr></tbody>
+    </table>
+  </div>
+  <button id="btnCsv" type="button">Unduh CSV</button>
+</section>
+
+<section>
+  <h2>5. Grafik running time</h2>
+  <label class="inl"><input id="logY" type="checkbox"> Skala logaritmik pada sumbu Y</label>
+  <div class="chartbox"><canvas id="chart"></canvas></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
